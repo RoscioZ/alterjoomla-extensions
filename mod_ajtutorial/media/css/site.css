@@ -1,0 +1,212 @@
+.card:has(.mod-ajtutorial),
+.card-body:has(> .mod-ajtutorial) {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+.card:has(.mod-ajtutorial) > .card-header {
+    display: none !important;
+}
+.mod-ajtutorial {
+    --aj-accent: #0d6efd;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    margin: 1rem 0;
+    background-color: var(--aj-bg, #f8f9fa);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+.mod-ajtutorial.aj-style-minimal {
+    background-color: var(--aj-bg, transparent);
+    border: 0;
+    padding: 0.5rem 0;
+}
+.mod-ajtutorial.aj-style-bordered {
+    background-color: var(--aj-bg, #ffffff);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-left: 4px solid var(--aj-accent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.aj-tut-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.aj-tut-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.aj-tut-title i {
+    color: var(--aj-accent);
+}
+.aj-tut-counter {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--aj-accent) 14%, transparent);
+    color: var(--aj-accent);
+}
+.aj-tut-progress {
+    height: 6px;
+    background-color: rgba(0, 0, 0, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+.aj-tut-progress-bar {
+    height: 100%;
+    background-color: var(--aj-accent);
+    transition: width 0.3s ease;
+}
+.aj-tut-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+.aj-tut-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+.aj-tut-btn-prev {
+    background-color: rgba(0, 0, 0, 0.06);
+    color: inherit;
+}
+.aj-tut-btn-next {
+    background-color: var(--aj-accent);
+    color: #ffffff !important;
+    margin-left: auto;
+}
+.aj-tut-btn:hover {
+    opacity: 0.88;
+}
+.aj-tut-details {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding-top: 0.65rem;
+}
+.aj-tut-summary {
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--aj-accent);
+    user-select: none;
+}
+.aj-tut-list {
+    list-style: none;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+.aj-tut-list::-webkit-scrollbar {
+    width: 6px;
+}
+.aj-tut-list::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.35);
+    border-radius: 3px;
+}
+.aj-tut-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.45rem;
+    background-color: rgba(255, 255, 255, 0.65);
+}
+.aj-tut-item.is-current {
+    background-color: color-mix(in srgb, var(--aj-accent) 12%, #ffffff);
+    font-weight: 700;
+}
+.aj-tut-step-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: inherit;
+}
+.aj-tut-item.is-completed .aj-tut-step-icon {
+    color: #198754;
+}
+.aj-tut-item.is-current .aj-tut-step-icon {
+    color: var(--aj-accent);
+}
+.aj-tut-badge {
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.35rem;
+    background-color: rgba(0, 0, 0, 0.06);
+    color: #555555;
+    white-space: nowrap;
+}
+
+/* Fumetto tooltip istantaneo su Precedente / Prossima tappa */
+.aj-tut-has-tooltip {
+    position: relative;
+}
+
+.aj-tut-has-tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 30;
+}
+
+.aj-tut-has-tooltip::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    border: 6px solid transparent;
+    border-top-color: #1e293b;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 30;
+}
+
+.aj-tut-has-tooltip:hover::after,
+.aj-tut-has-tooltip:focus-visible::after,
+.aj-tut-has-tooltip:hover::before,
+.aj-tut-has-tooltip:focus-visible::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}

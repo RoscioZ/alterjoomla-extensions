@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Joomla\Component\Content\Administrator\Field">
+    <field
+        name="block_type"
+        type="list"
+        label="MOD_AJTUTORIAL_FIELD_BLOCK_TYPE_LABEL"
+        default="article"
+    >
+        <option value="article">MOD_AJTUTORIAL_BLOCK_TYPE_ARTICLE</option>
+        <option value="category">MOD_AJTUTORIAL_BLOCK_TYPE_CATEGORY</option>
+        <option value="custom">MOD_AJTUTORIAL_BLOCK_TYPE_CUSTOM</option>
+    </field>
+
+    <field
+        name="article_id"
+        type="modal_article"
+        label=""
+        select="true"
+        new="false"
+        edit="false"
+        clear="true"
+        showon="block_type:article"
+    />
+
+    <field
+        name="custom_title"
+        type="text"
+        label="MOD_AJTUTORIAL_FIELD_CUSTOM_TITLE_LABEL"
+        hint="MOD_AJTUTORIAL_FIELD_CUSTOM_TITLE_HINT"
+        showon="block_type:article"
+    />
+
+    <field
+        name="module_label"
+        type="text"
+        label="MOD_AJTUTORIAL_FIELD_MODULE_LABEL_LABEL"
+        hint="MOD_AJTUTORIAL_FIELD_MODULE_LABEL_HINT"
+        showon="block_type:article[OR]block_type:custom"
+    />
+
+    <field
+        name="catid"
+        type="category"
+        extension="com_content"
+        label="MOD_AJTUTORIAL_FIELD_CATID_LABEL"
+        showon="block_type:category"
+    />
+
+    <field
+        name="cat_ordering"
+        type="list"
+        label="MOD_AJTUTORIAL_FIELD_ORDERING_LABEL"
+        default="a.ordering ASC"
+        showon="block_type:category"
+    >
+        <option value="a.ordering ASC">MOD_AJTUTORIAL_ORDER_ORDERING_ASC</option>
+        <option value="a.created ASC">MOD_AJTUTORIAL_ORDER_CREATED_ASC</option>
+        <option value="a.created DESC">MOD_AJTUTORIAL_ORDER_CREATED_DESC</option>
+        <option value="a.publish_up ASC">MOD_AJTUTORIAL_ORDER_PUBLISH_ASC</option>
+        <option value="a.title ASC">MOD_AJTUTORIAL_ORDER_TITLE_ASC</option>
+    </field>
+
+    <field
+        name="cat_limit"
+        type="number"
+        label="MOD_AJTUTORIAL_FIELD_LIMIT_LABEL"
+        default="0"
+        min="0"
+        max="100"
+        showon="block_type:category"
+    />
+
+    <field
+        name="cat_badge"
+        type="text"
+        label="MOD_AJTUTORIAL_FIELD_CAT_BADGE_LABEL"
+        hint="MOD_AJTUTORIAL_FIELD_MODULE_LABEL_HINT"
+        showon="block_type:category"
+    />
+
+    <field
+        name="link_title"
+        type="text"
+        label="MOD_AJTUTORIAL_FIELD_LINK_TITLE_LABEL"
+        showon="block_type:custom"
+    />
+
+    <field
+        name="custom_url"
+        type="text"
+        label="MOD_AJTUTORIAL_FIELD_CUSTOM_URL_LABEL"
+        hint="https://..."
+        showon="block_type:custom"
+    />
+</form>
