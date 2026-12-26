@@ -193,7 +193,6 @@
         </fields>
     </config>
 
-    <updateservers>
-        <server type="extension" priority="1" name="AJ Tutorial Updates">https://altervista.org</server>
+        <updateservers>
+        <server type="extension" priority="1" name="AJ Tutorial Updates">https://githubusercontent.com</server>
     </updateservers>
-</extension>
