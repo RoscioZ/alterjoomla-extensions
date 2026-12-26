@@ -56,8 +56,8 @@ jobs:
         id: joomla_check
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          LATEST_TAG=$(curl -s https://github.com | jq -r '.tag_name')
+                run: |
+          LATEST_TAG=$(gh api repos/joomla/joomla-cms/releases/latest --jq '.tag_name')
           echo "latest_tag=$LATEST_TAG" >> $GITHUB_OUTPUT
           echo "Ultima release ufficiale Joomla! CMS rilevata: $LATEST_TAG"
 
