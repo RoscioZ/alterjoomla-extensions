@@ -7,7 +7,7 @@
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>alterjoomla@altervista.org</authorEmail>
     <authorUrl>https://alterjoomla.altervista.org</authorUrl>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <description>MOD_AJTUTORIAL_XML_DESCRIPTION</description>
     <namespace path="src">AJ\Module\Ajtutorial</namespace>
 
@@ -194,5 +194,6 @@
     </config>
 
         <updateservers>
-        <server type="extension" priority="1" name="AJ Tutorial Updates">https://githubusercontent.com/RoscioZ/alterjoomla-extensions/main/updates/mod_ajtutorial.xml</server>
+        <server type="extension" priority="1" name="AJ Tutorial Updates">https://raw.githubusercontent.com/RoscioZ/alterjoomla-extensions/main/updates/mod_ajtutorial.xml</server>
     </updateservers>
+    </extension>
