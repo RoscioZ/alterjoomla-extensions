@@ -194,5 +194,5 @@
     </config>
 
         <updateservers>
-        <server type="extension" priority="1" name="AJ Tutorial Updates">https://githubusercontent.com</server>
+        <server type="extension" priority="1" name="AJ Tutorial Updates">https://githubusercontent.com/RoscioZ/alterjoomla-extensions/main/updates/mod_ajtutorial.xml</server>
     </updateservers>
