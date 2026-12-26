@@ -3,22 +3,32 @@ name: Joomla & PHP Compatibility Watch
 on:
   schedule:
     - cron: '0 8 * * 1'
+      timezone: Europe/Rome
+
   push:
     branches: [ main ]
+
   workflow_dispatch:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
+
+  # --------------------------------------------------
+  # Controllo sintassi PHP e validità XML
+  # --------------------------------------------------
   php-and-xml-lint:
     name: Verifica sintassi PHP (${{ matrix.php-version }}) e XML
     runs-on: ubuntu-latest
+
     strategy:
       fail-fast: false
       matrix:
         php-version: ['8.4', '8.5']
+
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout repository
@@ -31,52 +41,99 @@ jobs:
           tools: none
 
       - name: Controllo sintassi file PHP
+        shell: bash
         run: |
-          if [ -n "$(find . -type f -name '*.php')" ]; then
-            find . -type f -name "*.php" -print0 | xargs -0 -n1 php -l
+          set -euo pipefail
+
+          if find . -type f -name '*.php' -not -path './.git/*' -print -quit | grep -q .; then
+            find . -type f -name '*.php' -not -path './.git/*' -print0 |
+              xargs -0 -r -n1 php -l
           else
             echo "Nessun file PHP presente al momento."
           fi
 
       - name: Controllo validità file XML
         if: matrix.php-version == '8.4'
+        shell: bash
         run: |
-          if [ -n "$(find . -type f -name '*.xml')" ]; then
-            sudo apt-get update && sudo apt-get install -y libxml2-utils
-            find . -type f -name "*.xml" -print0 | xargs -0 -n1 xmllint --noout
+          set -euo pipefail
+
+          if find . -type f -name '*.xml' -not -path './.git/*' -print -quit | grep -q .; then
+            sudo apt-get update
+            sudo apt-get install -y libxml2-utils
+
+            find . -type f -name '*.xml' -not -path './.git/*' -print0 |
+              xargs -0 -r -n1 xmllint --noout
           else
             echo "Nessun file XML presente al momento."
           fi
 
+  # --------------------------------------------------
+  # Monitoraggio nuove release Joomla! CMS
+  # --------------------------------------------------
   joomla-release-monitor:
     name: Controllo nuove release Joomla! CMS
     runs-on: ubuntu-latest
+
+    # Non eseguire il monitoraggio a ogni push.
+    if: github.event_name != 'push'
+
+    permissions:
+      contents: read
+      issues: write
+
     steps:
       - name: Verifica ultima release ufficiale Joomla! CMS
         id: joomla_check
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
         run: |
-          LATEST_TAG=$(gh api repos/joomla/joomla-cms/releases/latest --jq '.tag_name')
-          echo "latest_tag=$LATEST_TAG" >> $GITHUB_OUTPUT
+          set -euo pipefail
+
+          LATEST_TAG=$(gh api repos/joomla/joomla-cms/releases/latest --jq '.tag_name // empty')
+
+          if [ -z "$LATEST_TAG" ]; then
+            echo "::error::Impossibile rilevare l'ultima release Joomla! CMS."
+            exit 1
+          fi
+
+          echo "latest_tag=$LATEST_TAG" >> "$GITHUB_OUTPUT"
           echo "Ultima release ufficiale Joomla! CMS rilevata: $LATEST_TAG"
 
-          EXISTING=$(gh issue list --repo "${{ github.repository }}" --state all --search "Nuova release Joomla! CMS: $LATEST_TAG" --json number --jq 'length')
-          echo "issue_exists=$EXISTING" >> $GITHUB_OUTPUT
+          TITLE="Nuova release Joomla! CMS: $LATEST_TAG"
+
+          EXISTING=$(gh issue list \
+            --repo "$GITHUB_REPOSITORY" \
+            --state all \
+            --search "\"$TITLE\" in:title" \
+            --json number \
+            --jq 'length')
+
+          echo "issue_exists=$EXISTING" >> "$GITHUB_OUTPUT"
+          echo "Issue già presente: $EXISTING"
 
       - name: Apri Issue di promemoria compatibilità Joomla!
-        if: steps.joomla_check.outputs.latest_tag != '' && steps.joomla_check.outputs.latest_tag != 'null' && steps.joomla_check.outputs.issue_exists == '0'
+        if: steps.joomla_check.outputs.latest_tag != '' && steps.joomla_check.outputs.issue_exists == '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LATEST_TAG: ${{ steps.joomla_check.outputs.latest_tag }}
+        shell: bash
         run: |
-          TAG="${{ steps.joomla_check.outputs.latest_tag }}"
-          gh issue create \
-            --repo "${{ github.repository }}" \
-            --title "Nuova release Joomla! CMS: $TAG — Verifica compatibilità estensioni" \
-            --body "È stata rilevata una nuova release ufficiale di **Joomla! CMS** (\`$TAG\`).
+          set -euo pipefail
 
-          ### Checklist di controllo per le estensioni AlterJoomla!
-          - [ ] Verificare le note di rilascio (*Backward Compatibility* / deprementi) su GitHub \`joomla/joomla-cms\`
-          - [ ] Controllare il funzionamento di \`plg_schemaorg_website\` e \`plg_schemaorg_videoobject\` (\`BeforeCompileHeadEvent\` / \`SchemaorgPluginTrait\`)
-          - [ ] Controllare il funzionamento di \`mod_ajtutorial\`
-          - [ ] Aggiornare \`CHANGELOG.md\` e i file \`updates/*.xml\` in caso di nuova patch"
+          TITLE="Nuova release Joomla! CMS: $LATEST_TAG"
+          BODY=$(printf '%s\n' \
+            "È stata rilevata una nuova release ufficiale di **Joomla! CMS** (\`$LATEST_TAG\`)." \
+            "" \
+            "### Checklist di controllo per le estensioni AlterJoomla!" \
+            "" \
+            "- [ ] Verificare le note di rilascio (*Backward Compatibility* e deprecazioni) su GitHub \`joomla/joomla-cms\`" \
+            "- [ ] Controllare il funzionamento di \`plg_schemaorg_website\` e \`plg_schemaorg_videoobject\` (\`BeforeCompileHeadEvent\` / \`SchemaorgPluginTrait\`)" \
+            "- [ ] Controllare il funzionamento di \`mod_ajtutorial\`" \
+            "- [ ] Aggiornare \`CHANGELOG.md\` e i file \`updates/*.xml\` in caso di nuova patch")
+
+          gh issue create \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$TITLE" \
+            --body "$BODY"
