@@ -1,0 +1,12 @@
+parameters:
+    level: 5
+    paths:
+        - services
+        - src
+        - tmpl
+    scanDirectories:
+        - /tmp/joomla-cms/libraries/src
+        - /tmp/joomla-cms/libraries/vendor
+    bootstrapFiles:
+        - /tmp/phpstan-bootstrap.php
+    treatPhpDocTypesAsCertain: false
