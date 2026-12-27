@@ -168,3 +168,53 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --title "$TITLE" \
             --body "$BODY"
+      - name: Controllo coerenza manifest XML, file dichiarati e updates/*.xml
+        if: matrix.php-version == '8.4'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          php -r '
+          $manifest = simplexml_load_file("mod_ajtutorial.xml");
+          if ($manifest === false) { fwrite(STDERR, "Impossibile leggere mod_ajtutorial.xml\n"); exit(1); }
+
+          $version = trim((string) $manifest->version);
+          if ($version === "") { fwrite(STDERR, "Versione mancante nel manifest\n"); exit(1); }
+
+          if (isset($manifest->files)) {
+              foreach ($manifest->files->folder as $folder) {
+                  $path = trim((string) $folder);
+                  if (!is_dir($path)) { fwrite(STDERR, "Cartella mancante dichiarata in <files>: $path\n"); exit(1); }
+              }
+              foreach ($manifest->files->filename as $file) {
+                  $path = trim((string) $file);
+                  if (!is_file($path)) { fwrite(STDERR, "File mancante dichiarato in <files>: $path\n"); exit(1); }
+              }
+          }
+
+          if (isset($manifest->languages)) {
+              $baseFolder = trim((string) ($manifest->languages["folder"] ?? ""));
+              foreach ($manifest->languages->language as $lang) {
+                  $rel = trim((string) $lang);
+                  $full = $baseFolder !== "" ? "$baseFolder/$rel" : $rel;
+                  if (!is_file($full)) { fwrite(STDERR, "File lingua mancante: $full\n"); exit(1); }
+              }
+          }
+
+          $updates = simplexml_load_file("updates/mod_ajtutorial.xml");
+          if ($updates === false) { fwrite(STDERR, "Impossibile leggere updates/mod_ajtutorial.xml\n"); exit(1); }
+
+          $updVersion = trim((string) $updates->update[0]->version);
+          if ($version !== $updVersion) {
+              fwrite(STDERR, "Versione disallineata: manifest=$version vs updates=$updVersion\n");
+              exit(1);
+          }
+
+          $dlUrl = trim((string) $updates->update[0]->downloads->downloadurl);
+          if (!str_contains($dlUrl, "v{$version}/mod_ajtutorial_v{$version}.zip")) {
+              fwrite(STDERR, "URL di download non allineato alla versione $version: $dlUrl\n");
+              exit(1);
+          }
+
+          echo "Coerenza manifest, file dichiarati e updates/mod_ajtutorial.xml (v$version) verificata con successo!\n";
+          '
