@@ -10,6 +10,7 @@ namespace AJ\Module\Ajtutorial\Site\Dispatcher;
 
 \defined('_JEXEC') or die;
 
+use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Dispatcher\AbstractModuleDispatcher;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Multilanguage;
@@ -20,8 +21,8 @@ use Joomla\Component\Content\Site\Helper\RouteHelper;
 use Joomla\Database\DatabaseAwareInterface;
 use Joomla\Database\DatabaseAwareTrait;
 use Joomla\Database\DatabaseInterface;
-use Joomla\Database\DatabaseQuery;
 use Joomla\Database\ParameterType;
+use Joomla\Database\QueryInterface;
 
 class Dispatcher extends AbstractModuleDispatcher implements DatabaseAwareInterface
 {
@@ -31,6 +32,7 @@ class Dispatcher extends AbstractModuleDispatcher implements DatabaseAwareInterf
     {
         $data   = parent::getLayoutData();
         $params = $data['params'];
+        /** @var CMSApplication $app */
         $app    = $this->getApplication();
         $input  = $app->getInput();
 
@@ -141,6 +143,7 @@ class Dispatcher extends AbstractModuleDispatcher implements DatabaseAwareInterf
 
         return $data;
     }
+
     private function resolveSteps(array $blocks): array
     {
         if (empty($blocks)) {
@@ -183,14 +186,12 @@ class Dispatcher extends AbstractModuleDispatcher implements DatabaseAwareInterf
                 $seenArticleIds[$aid] = true;
                 $title                = trim((string) ($block['custom_title'] ?? '')) ?: $article->title;
                 $badge                = trim((string) ($block['module_label'] ?? '')) ?: $article->category_title;
-                $slug                 = $article->alias ? ($article->id . ':' . $article->alias) : (string) $article->id;
-                $catSlug              = $article->cat_alias ? ($article->catid . ':' . $article->cat_alias) : (string) $article->catid;
                 $steps[]              = [
                     'type'     => 'article',
                     'id'       => (int) $article->id,
                     'title'    => $title,
                     'badge'    => $badge,
-                    'url'      => Route::_(RouteHelper::getArticleRoute($slug, $catSlug, $article->language)),
+                    'url'      => Route::_(RouteHelper::getArticleRoute((int) $article->id, (int) $article->catid, $article->language)),
                     'external' => false,
                 ];
             } elseif ($type === 'category') {
@@ -208,14 +209,12 @@ class Dispatcher extends AbstractModuleDispatcher implements DatabaseAwareInterf
                         continue;
                     }
                     $seenArticleIds[$aid] = true;
-                    $slug                 = $article->alias ? ($article->id . ':' . $article->alias) : (string) $article->id;
-                    $catSlug              = $article->cat_alias ? ($article->catid . ':' . $article->cat_alias) : (string) $article->catid;
                     $steps[]              = [
                         'type'     => 'article',
                         'id'       => $aid,
                         'title'    => $article->title,
                         'badge'    => $catBadge ?: $article->category_title,
-                        'url'      => Route::_(RouteHelper::getArticleRoute($slug, $catSlug, $article->language)),
+                        'url'      => Route::_(RouteHelper::getArticleRoute((int) $article->id, (int) $article->catid, $article->language)),
                         'external' => false,
                     ];
                 }
@@ -238,7 +237,7 @@ class Dispatcher extends AbstractModuleDispatcher implements DatabaseAwareInterf
         return $steps;
     }
 
-    private function getBaseArticleQuery(DatabaseInterface $db, array $groups, bool $isMultilang, string $currentLang, string $nowDate): DatabaseQuery
+    private function getBaseArticleQuery(DatabaseInterface $db, array $groups, bool $isMultilang, string $currentLang, string $nowDate): QueryInterface
     {
         $query = $db->getQuery(true)
             ->select([
