@@ -23,7 +23,7 @@ return new class () implements ServiceProviderInterface {
     {
         $container->set(
             ModuleDispatcherFactoryInterface::class,
-            static function (Container $container): ModuleDispatcherFactoryInterface {
+            function (Container $container): ModuleDispatcherFactoryInterface {
                 return new class ($container->get(DatabaseInterface::class)) implements ModuleDispatcherFactoryInterface {
                     public function __construct(private DatabaseInterface $db)
                     {
