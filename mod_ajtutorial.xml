@@ -7,7 +7,7 @@
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>alterjoomla@altervista.org</authorEmail>
     <authorUrl>https://alterjoomla.altervista.org</authorUrl>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <description>MOD_AJTUTORIAL_XML_DESCRIPTION</description>
     <namespace path="src">AJ\Module\Ajtutorial</namespace>
 
