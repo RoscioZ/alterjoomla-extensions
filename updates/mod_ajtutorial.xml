@@ -6,10 +6,10 @@
         <element>mod_ajtutorial</element>
         <type>module</type>
         <client>site</client>
-        <version>1.0.1</version>
+        <version>1.0.2</version>
         <infourl title="AlterJoomla! Extensions">https://github.com/RoscioZ/mod_ajtutorial</infourl>
         <downloads>
-            <downloadurl type="full" format="zip">https://github.com/RoscioZ/mod_ajtutorial/releases/download/v1.0.1/mod_ajtutorial_v1.0.1.zip</downloadurl>
+            <downloadurl type="full" format="zip">https://github.com/RoscioZ/mod_ajtutorial/releases/download/v1.0.2/mod_ajtutorial_v1.0.2.zip</downloadurl>
         </downloads>
         <tags>
             <tag>stable</tag>
