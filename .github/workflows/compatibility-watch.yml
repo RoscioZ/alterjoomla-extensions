@@ -71,7 +71,7 @@ jobs:
 
           if [ -f "phpstan.neon" ]; then
             LATEST_J6=$(gh api repos/joomla/joomla-cms/releases/latest --jq '.tag_name // "6.0.0"')
-            git clone --depth 1 --branch "$LATEST_J6" https://github.com /tmp/joomla-cms || git clone --depth 1 https://github.com /tmp/joomla-cms
+            gh repo clone joomla/joomla-cms /tmp/joomla-cms -- --depth 1 --branch "$LATEST_J6" || gh repo clone joomla/joomla-cms /tmp/joomla-cms -- --depth 1
             printf "<?php\ndefine('_JEXEC', 1);\ndefine('JPATH_BASE', '/tmp/joomla-cms');\ndefine('JPATH_ROOT', '/tmp/joomla-cms');\ndefine('JPATH_SITE', '/tmp/joomla-cms');\ndefine('JPATH_ADMINISTRATOR', '/tmp/joomla-cms/administrator');\n" > /tmp/phpstan-bootstrap.php
             phpstan analyse -c phpstan.neon --memory-limit=1G --no-progress
           else
