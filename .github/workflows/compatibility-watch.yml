@@ -105,7 +105,7 @@ jobs:
               xargs -0 -r -n1 php -r '$res = @parse_ini_file($argv[1], false, INI_SCANNER_RAW); if ($res === false) { fwrite(STDERR, "File INI non valido: {$argv[1]}" . PHP_EOL); exit(1); }'
           fi
 
-      - name: Controllo coerenza manifest e file
+      - name: Controllo coerenza manifest, media e file
         if: matrix.php-version == '8.4'
         shell: bash
         run: |
@@ -118,6 +118,11 @@ jobs:
           $v = trim((string) $xml->version);
           foreach ($xml->files->folder as $d) { if (!is_dir(trim((string) $d))) { fwrite(STDERR, "Missing dir: $d\n"); exit(1); } }
           foreach ($xml->files->filename as $f) { if (!is_file(trim((string) $f))) { fwrite(STDERR, "Missing file: $f\n"); exit(1); } }
+          if (isset($xml->media)) {
+              $mFolder = trim((string) ($xml->media["folder"] ?? "media"));
+              foreach ($xml->media->folder as $d) { if (!is_dir("$mFolder/" . trim((string) $d))) { fwrite(STDERR, "Missing media dir: $d\n"); exit(1); } }
+              foreach ($xml->media->filename as $f) { if (!is_file("$mFolder/" . trim((string) $f))) { fwrite(STDERR, "Missing media file: $f\n"); exit(1); } }
+          }
           $base = trim((string) ($xml->languages["folder"] ?? ""));
           foreach ($xml->languages->language as $l) {
               $p = $base !== "" ? "$base/" . trim((string) $l) : trim((string) $l);
@@ -125,7 +130,7 @@ jobs:
           }
           if ($v !== trim((string) $upd->update[0]->version)) { fwrite(STDERR, "Version mismatch\n"); exit(1); }
           if (!str_contains((string) $upd->update[0]->downloads->downloadurl, "v{$v}/mod_ajtutorial_v{$v}.zip")) { fwrite(STDERR, "URL mismatch\n"); exit(1); }
-          echo "OK v$v\n";
+          echo "OK mod_ajtutorial (v$v)\n";
           '
 
   joomla-release-monitor:
@@ -184,7 +189,8 @@ jobs:
             "### Checklist di controllo per \`mod_ajtutorial\`" \
             "" \
             "- [ ] Verificare le note di rilascio (*Backward Compatibility* e deprecazioni) su GitHub \`joomla/joomla-cms\`" \
-            "- [ ] Controllare il funzionamento di \`Dispatcher\`, \`AjtutorialHelper\` e dei campi custom nel pannello admin" \
+            "- [ ] Controllare il funzionamento di \`Dispatcher\`, \`AjtutorialHelper\` e del layout \`tmpl/default.php\`" \
+            "- [ ] Verificare gli asset in \`media/joomla.asset.json\` (WebAssetManager) e i campi custom nel pannello admin" \
             "- [ ] Aggiornare \`CHANGELOG.md\` e \`updates/mod_ajtutorial.xml\` in caso di nuova patch")
 
           gh issue create \
