@@ -3,9 +3,10 @@ parameters:
     paths:
         - services
         - src
-        - tmpl
     scanDirectories:
         - /tmp/joomla-cms/libraries/src
+        - /tmp/joomla-cms/libraries/vendor
+        - /tmp/joomla-cms/components/com_content/src
     bootstrapFiles:
         - /tmp/phpstan-bootstrap.php
     treatPhpDocTypesAsCertain: false
