@@ -1,9 +1,9 @@
 # Modulo Percorso Guidato (`mod_ajtutorial`) — Guided Tutorial Module for Joomla! 6
-[![CI Watch](https:// img.shields.io/github/actions/workflow/status/RoscioZ/plg_system_schemawebsite/compatibility-watch.yml?branch=main&label=CI%20Watch&logo=github)](https:// https://github.com)
-[![Release](https:// img.shields.io/github/v/release/RoscioZ/plg_system_schemawebsite?label=Release&color=blue)](https:// https://github.com)
-![Joomla! 6](https:// img.shields.io/badge/Joomla!-6.x-5091CD?logo=joomla&logoColor=white)
-![PHP 8.1 - 8.5](https:// img.shields.io/badge/PHP-8.1%20--%208.5-777BB4?logo=php&logoColor=white)
-![License GPL-2.0](https:// img.shields.io/badge/License-GPL--2.0-green)
+[![CI Watch](https://img.shields.io/github/actions/workflow/status/RoscioZ/plg_system_schemawebsite/compatibility-watch.yml?branch=main&label=CI%20Watch&logo=github)](https:// https://github.com)
+[![Release](https://img.shields.io/github/v/release/RoscioZ/plg_system_schemawebsite?label=Release&color=blue)](https:// https://github.com)
+![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-5091CD?logo=joomla&logoColor=white)
+![PHP 8.1 - 8.5](https://img.shields.io/badge/PHP-8.1%20--%208.5-777BB4?logo=php&logoColor=white)
+![License GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-green)
 
 ## 🇮🇹 Italiano
 
