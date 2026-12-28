@@ -1,4 +1,5 @@
 # Modulo Percorso Guidato (`mod_ajtutorial`) — Guided Tutorial Module for Joomla! 6
+
 [![CI Watch](https://img.shields.io/github/actions/workflow/status/RoscioZ/mod_ajtutorial/compatibility-watch.yml?branch=main&label=CI%20Watch&logo=github)](https://github.com/RoscioZ/mod_ajtutorial/actions)
 [![Release](https://img.shields.io/github/v/release/RoscioZ/mod_ajtutorial?label=Release&color=blue)](https://github.com/RoscioZ/mod_ajtutorial/actions)
 ![Joomla! 6](https://img.shields.io/badge/Joomla!-6.x-5091CD?logo=joomla&logoColor=white)
